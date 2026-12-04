@@ -551,30 +551,58 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200">
-              <span className="text-sm font-semibold text-slate-500 block">Combinación Ganadora</span>
-              <span className="text-base sm:text-lg font-extrabold text-[#0A2540] tabular-nums mt-1 block">
-                {lastScrutinized.winningNumbers?.join(' · ') || 'En revisión'}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200 space-y-2.5">
+              <span className="text-sm font-extrabold uppercase tracking-wider text-slate-500 block">
+                Combinación Ganadora Oficial
               </span>
+              <div className="flex flex-wrap gap-2">
+                {lastScrutinized.winningNumbers && lastScrutinized.winningNumbers.length > 0 ? (
+                  lastScrutinized.winningNumbers.map((n, idx) => (
+                    <span
+                      key={`win-num-${n}-${idx}`}
+                      className="w-10 h-10 rounded-full bg-[#0A2540] border-2 border-[#FF6B00] text-white font-mono font-extrabold text-base flex items-center justify-center tabular-nums"
+                    >
+                      {n < 10 ? `0${n}` : n}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-base font-bold text-slate-700">En revisión</span>
+                )}
+              </div>
+              <p className="text-sm font-semibold text-slate-600">
+                Comp. (C): {lastScrutinized.complementario ?? '-'} · Reintegro (R): {lastScrutinized.reintegro ?? '-'}
+              </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200">
-              <span className="text-sm font-semibold text-slate-500 block">Comp. / Reintegro</span>
-              <span className="text-base sm:text-lg font-extrabold text-[#0A2540] tabular-nums mt-1 block">
-                C: {lastScrutinized.complementario ?? '-'} · R: {lastScrutinized.reintegro ?? '-'}
+
+            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200 space-y-2.5">
+              <span className="text-sm font-extrabold uppercase tracking-wider text-slate-500 block">
+                Tu Apuesta Jugada (Aciertos en verde)
               </span>
-            </div>
-            <div className="p-4 rounded-2xl bg-[#F4F6F9] border border-slate-200">
-              <span className="text-sm font-semibold text-slate-500 block">Aciertos Peña</span>
-              <span className="text-base sm:text-lg font-extrabold text-[#0A2540] tabular-nums mt-1 block">
-                {lastScrutinized.hitsCount ?? 0} aciertos
-              </span>
-            </div>
-            <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
-              <span className="text-sm font-semibold text-emerald-800 block">Destino del Premio</span>
-              <span className="text-base sm:text-lg font-extrabold text-emerald-900 mt-1 block">
-                {lastScrutinized.totalPrize > 2000 ? 'Reparto Bancario' : 'Bolsa Común'}
-              </span>
+              <div className="flex flex-wrap gap-2">
+                {lastScrutinized.playedNumbers && lastScrutinized.playedNumbers.length > 0 ? (
+                  lastScrutinized.playedNumbers.map((n, idx) => {
+                    const isHit = lastScrutinized.winningNumbers?.includes(n);
+                    return (
+                      <span
+                        key={`played-num-${n}-${idx}`}
+                        className={`w-10 h-10 rounded-full border font-mono font-extrabold text-base flex items-center justify-center tabular-nums ${
+                          isHit
+                            ? 'bg-emerald-600 border-emerald-400 text-white ring-2 ring-emerald-200'
+                            : 'bg-white border-slate-300 text-[#0A2540]'
+                        }`}
+                      >
+                        {n < 10 ? `0${n}` : n}
+                      </span>
+                    );
+                  })
+                ) : (
+                  <span className="text-base font-bold text-slate-700">Registrada en resguardo</span>
+                )}
+              </div>
+              <p className="text-sm font-semibold text-slate-600">
+                Aciertos: <strong className="text-[#0A2540]">{lastScrutinized.hitsCount ?? 0}</strong> {lastScrutinized.hasReintegro ? '+ Reintegro' : ''} · Premio: <strong className="text-emerald-700">{lastScrutinized.totalPrize.toFixed(2)} €</strong>
+              </p>
             </div>
           </div>
 
