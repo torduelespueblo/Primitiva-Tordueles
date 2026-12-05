@@ -606,16 +606,8 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-base text-slate-600">
+          <div className="pt-1 text-base text-slate-600">
             <span>Resultados certificados contra escrutinios oficiales de SELAE.</span>
-            <button
-              type="button"
-              onClick={() => onNavigateTab('tickets')}
-              className="font-extrabold text-[#0A2540] hover:text-[#FF6B00] inline-flex items-center gap-2 min-h-[44px] cursor-pointer transition"
-            >
-              <span>Ver últimos 4 boletos</span>
-              <ArrowRight className="w-5 h-5" />
-            </button>
           </div>
         </section>
       )}
