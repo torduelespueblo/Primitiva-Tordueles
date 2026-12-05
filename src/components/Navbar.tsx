@@ -121,7 +121,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navItems = [
     { id: 'dashboard', shortLabel: 'Jugada', label: 'Mi Jugada', icon: LayoutDashboard },
-    { id: 'tickets', shortLabel: 'Boletos', label: 'Historial Boletos', icon: Receipt },
     { id: 'members', shortLabel: 'Socios', label: 'Socios & Espera', icon: Users },
     { id: 'rules', shortLabel: 'Normas', label: 'Reglamento', icon: BookOpen },
   ];
@@ -466,7 +465,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-label="Navegación principal móvil"
         className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe shadow-[0_-4px_20px_rgba(10,37,64,0.08)]"
       >
-        <div className="grid grid-cols-4 gap-1.5 px-2 py-1.5">
+        <div className="grid grid-cols-3 gap-1.5 px-2 py-1.5">
           {navItems.map(item => {
             const Icon = item.icon;
             const isActive = currentTab === item.id;

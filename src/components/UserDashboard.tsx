@@ -356,18 +356,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
                     )}
               </strong>.
             </p>
-            {hasPlayedHistory && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab('tickets')}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0A2540] hover:bg-[#13375B] text-white text-sm sm:text-base font-bold transition cursor-pointer"
-                >
-                  <span>Ver últimos boletos jugados</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
-                </button>
-              </div>
-            )}
+
           </div>
         ) : (
           <div className="p-8 text-center bg-white rounded-3xl border border-slate-200 text-slate-600 space-y-3">
@@ -376,20 +365,9 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               Pendiente de publicar el boleto del próximo sorteo
             </p>
             <p className="text-base text-slate-600 max-w-xl mx-auto">
-              Cuando el administrador suba el resguardo oficial sellado en el terminal de SELAE para la próxima jornada, aparecerá aquí. Los boletos ya jugados están en «Boletos».
+              Cuando el administrador suba el resguardo oficial sellado en el terminal de SELAE para la próxima jornada, aparecerá aquí.
             </p>
-            {hasPlayedHistory && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigateTab('tickets')}
-                  className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-[#0A2540] hover:bg-[#13375B] text-white text-sm sm:text-base font-bold transition cursor-pointer"
-                >
-                  <span>Ver últimos boletos jugados</span>
-                  <ArrowRight className="w-4 h-4 text-[#FF6B00]" />
-                </button>
-              </div>
-            )}
+
           </div>
         )}
       </section>
@@ -635,14 +613,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('tickets')}
-              className="inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-xl bg-white/15 hover:bg-white/25 text-base font-bold text-white transition cursor-pointer"
-            >
-              <span>Histórico de Premios</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+
             <button
               type="button"
               onClick={() => onNavigateTab('rules')}

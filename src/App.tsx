@@ -19,7 +19,7 @@ import {
 import { MultipleBetType } from './types/lottery';
 import { Navbar } from './components/Navbar';
 import { UserDashboard } from './components/UserDashboard';
-import { TicketsHistory } from './components/TicketsHistory';
+
 import { MembersAndWaitlist } from './components/MembersAndWaitlist';
 import { OfficialRules } from './components/OfficialRules';
 import { AdminPanel } from './components/AdminPanel';
@@ -1058,24 +1058,7 @@ export default function App() {
               />
             )}
 
-            {currentTab === 'tickets' && (
-              <TicketsHistory
-                tickets={tickets}
-                prizeHistory={prizeHistory}
-                currentCycle={settings.currentCycle}
-                prizeFundBalance={settings.prizeFundBalance}
-                accessLevel={effectiveAccessLevel}
-                googleAppsScriptUrl={settings.googleAppsScriptUrl}
-                onOpenRegister={() => {
-                  setRegistrationInitialMode('REGISTER');
-                  setShowStandaloneRegistration(true);
-                }}
-                onOpenLogin={() => {
-                  setRegistrationInitialMode('ACCESS');
-                  setShowStandaloneRegistration(true);
-                }}
-              />
-            )}
+
 
             {currentTab === 'members' && (
               <MembersAndWaitlist
