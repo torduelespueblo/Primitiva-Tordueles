@@ -162,9 +162,6 @@ export function downloadOfficialRulesPdf(cycleLength: number = 10): PdfDownloadR
 
   let y = 0;
 
-  // Dibujar marca de agua en la página 1
-  drawWatermark(doc, pageWidth, pageHeight);
-
   // Cabecera corporativa en la página 1 con logotipo oficial destacado
   doc.setFillColor(10, 37, 64); // #0A2540
   doc.rect(0, 0, pageWidth, 38, 'F');
@@ -203,7 +200,6 @@ export function downloadOfficialRulesPdf(cycleLength: number = 10): PdfDownloadR
   const ensureSpace = (neededMm: number) => {
     if (y + neededMm > bottomLimit) {
       doc.addPage();
-      drawWatermark(doc, pageWidth, pageHeight);
       y = 19;
     }
   };
