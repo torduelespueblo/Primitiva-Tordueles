@@ -4381,6 +4381,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     Estado de pago / Cuota
                   </span>
                 </label>
+
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={Boolean(pdfExportOptions.includeTimestamp)}
+                    onChange={e =>
+                      setPdfExportOptions(prev => ({ ...prev, includeTimestamp: e.target.checked }))
+                    }
+                    className="w-5 h-5 rounded text-[#FF6B00] focus:ring-[#FF6B00]"
+                  />
+                  <span className="text-sm sm:text-base font-bold text-[#0A2540]">
+                    Timestamp / Fecha de Alta
+                  </span>
+                </label>
               </div>
             </div>
 

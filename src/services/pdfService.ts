@@ -373,6 +373,7 @@ export interface PlayerPdfOptions {
   includeEmail?: boolean;
   includeStatus?: boolean;
   includePaymentStatus?: boolean;
+  includeTimestamp?: boolean;
 }
 
 export const DEFAULT_PLAYER_PDF_OPTIONS: PlayerPdfOptions = {
@@ -384,6 +385,7 @@ export const DEFAULT_PLAYER_PDF_OPTIONS: PlayerPdfOptions = {
   includeEmail: false,
   includeStatus: true,
   includePaymentStatus: true,
+  includeTimestamp: false,
 };
 
 export function downloadPlayerListPdf(
@@ -479,6 +481,7 @@ export function downloadPlayerListPdf(
   const allCols: ColDef[] = [
     { key: 'includeMemberNumber', label: 'N.º', weight: 1.0, getValue: (_, idx) => String(idx + 1) },
     { key: 'includeName', label: 'Nombre y Apellidos', weight: 4.0, getValue: p => String(p.name || 'Sin nombre') },
+    { key: 'includeTimestamp', label: 'Timestamp / Fecha Alta', weight: 3.2, getValue: p => String(p.registrationTimestamp || '-') },
     { key: 'includeDni', label: 'DNI', weight: 2.0, getValue: p => String(p.dni || '-') },
     { key: 'includePhone', label: 'Teléfono', weight: 2.2, getValue: p => String(p.phone || '-') },
     { key: 'includeIban', label: 'IBAN', weight: 3.5, getValue: p => String(p.iban || '-') },
