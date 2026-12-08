@@ -62,9 +62,17 @@ function obtenerParticipantesGrupoReal() {
 }
 
 function asegurarColumnasRenovacion(hojaUsuarios) {
-  var sheet = hojaUsuarios || SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Usuarios');
-  if (!sheet) {
-    Logger.log('No se encontró la hoja Usuarios');
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = null;
+  
+  if (hojaUsuarios && typeof hojaUsuarios.getLastColumn === 'function') {
+    sheet = hojaUsuarios;
+  } else if (ss) {
+    sheet = ss.getSheetByName('Usuarios') || ss.getActiveSheet();
+  }
+  
+  if (!sheet || typeof sheet.getLastColumn !== 'function') {
+    Logger.log('No se pudo determinar la hoja Usuarios');
     return { colRenovacion: -1, colControl: -1 };
   }
   
