@@ -5,9 +5,6 @@
  * ============================================================================
  */
 
-/**
- * Normaliza y formatea teléfonos españoles a formato Green API (@c.us).
- */
 function formatearChatIdWhatsApp(telefono) {
   if (!telefono) return null;
   var limpio = String(telefono).replace(/\D/g, '');
@@ -24,9 +21,6 @@ function formatearChatIdWhatsApp(telefono) {
   return null;
 }
 
-/**
- * Obtiene credenciales de Green API para el grupo exclusivo de socios.
- */
 function obtenerCredencialesGrupoSocios() {
   var props = PropertiesService.getScriptProperties();
   return {
@@ -36,9 +30,6 @@ function obtenerCredencialesGrupoSocios() {
   };
 }
 
-/**
- * Obtiene los participantes actuales del grupo de socios vía getGroupData.
- */
 function obtenerParticipantesGrupoReal() {
   var creds = obtenerCredencialesGrupoSocios();
   var url = 'https://api.green-api.com/waInstance' + creds.idInstance + '/getGroupData/' + creds.apiTokenInstance;
@@ -70,12 +61,15 @@ function obtenerParticipantesGrupoReal() {
   }
 }
 
-/**
- * Asegura la existencia de las columnas "Renovación Ciclo" y "Control Renovación" en la pestaña Usuarios.
- */
 function asegurarColumnasRenovacion(hojaUsuarios) {
-  var lastCol = hojaUsuarios.getLastColumn();
-  var headers = hojaUsuarios.getRange(1, 1, 1, Math.max(1, lastCol)).getValues()[0];
+  var sheet = hojaUsuarios || SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Usuarios');
+  if (!sheet) {
+    Logger.log('No se encontró la hoja Usuarios');
+    return { colRenovacion: -1, colControl: -1 };
+  }
+  
+  var lastCol = sheet.getLastColumn();
+  var headers = lastCol > 0 ? sheet.getRange(1, 1, 1, lastCol).getValues()[0] : [];
   
   var idxRenovacion = -1;
   var idxControl = -1;
@@ -86,25 +80,25 @@ function asegurarColumnasRenovacion(hojaUsuarios) {
     if (h === 'control renovación' || h === 'control renovacion') idxControl = c + 1;
   }
   
-  var nextCol = lastCol + 1;
+  var nextCol = Math.max(1, lastCol + 1);
   if (idxRenovacion === -1) {
-    hojaUsuarios.getRange(1, nextCol).setValue('Renovación Ciclo');
-    hojaUsuarios.getRange(2, nextCol, Math.max(1, hojaUsuarios.getLastRow() - 1), 1).setValue('No abierta');
+    sheet.getRange(1, nextCol).setValue('Renovación Ciclo');
+    var lastRow = sheet.getLastRow();
+    if (lastRow >= 2) {
+      sheet.getRange(2, nextCol, lastRow - 1, 1).setValue('No abierta');
+    }
     idxRenovacion = nextCol;
     nextCol++;
   }
   
   if (idxControl === -1) {
-    hojaUsuarios.getRange(1, nextCol).setValue('Control Renovación');
+    sheet.getRange(1, nextCol).setValue('Control Renovación');
     idxControl = nextCol;
   }
   
   return { colRenovacion: idxRenovacion, colControl: idxControl };
 }
 
-/**
- * Añade un socio al grupo y envía el mensaje de bienvenida con mención nativa.
- */
 function procesarAltaSocioWhatsApp(nombreCompleto, telefono) {
   var chatId = formatearChatIdWhatsApp(telefono);
   if (!chatId) return { success: false, message: 'Teléfono inválido: ' + telefono };
@@ -125,7 +119,6 @@ function procesarAltaSocioWhatsApp(nombreCompleto, telefono) {
     
     var resAdd = UrlFetchApp.fetch(urlAdd, optionsAdd);
     if (resAdd.getResponseCode() < 200 || resAdd.getResponseCode() >= 300) {
-      Logger.log('Error al agregar a grupo: ' + resAdd.getContentText());
       return { success: false, message: 'No se pudo añadir al grupo: ' + resAdd.getContentText() };
     }
     Utilities.sleep(2500);
@@ -160,9 +153,6 @@ function procesarAltaSocioWhatsApp(nombreCompleto, telefono) {
   }
 }
 
-/**
- * Elimina un socio del grupo oficial por baja.
- */
 function procesarBajaSocioWhatsApp(telefono) {
   var chatId = formatearChatIdWhatsApp(telefono);
   if (!chatId) return { success: false, message: 'Teléfono inválido' };
@@ -189,9 +179,6 @@ function procesarBajaSocioWhatsApp(telefono) {
   }
 }
 
-/**
- * Notifica la confirmación de pago de renovación vía Green API con mención directa.
- */
 function notificarRenovacionPagadaWhatsApp(nombreCompleto, telefono, cicloSiguiente, nJornadas) {
   var chatId = formatearChatIdWhatsApp(telefono);
   if (!chatId) return { success: false, message: 'Teléfono inválido' };
@@ -224,9 +211,6 @@ function notificarRenovacionPagadaWhatsApp(nombreCompleto, telefono, cicloSiguie
   }
 }
 
-/**
- * Auditoría completa del grupo contra la pestaña "Usuarios".
- */
 function auditarGrupoWhatsApp() {
   var grupoReal = obtenerParticipantesGrupoReal();
   if (!grupoReal.success) return { success: false, message: grupoReal.message };
@@ -289,9 +273,6 @@ function auditarGrupoWhatsApp() {
   };
 }
 
-/**
- * Disparador onEdit unificado para doble condición (Titular + Pagado) y Renovación de Ciclo.
- */
 function onEdit(e) {
   if (!e) return;
   var range = e.range;
@@ -328,7 +309,6 @@ function onEdit(e) {
   var estado = String(rowVals[idxEstado] || '').trim().toUpperCase();
   var pago = String(rowVals[idxPago] || '').trim().toLowerCase();
   
-  // 1. Doble condición Titular + Pagado (alta automática en grupo de socios)
   var esTitularPagado = (estado === 'TITULAR' && (pago === 'pagado' || pago.indexOf('notificado') !== -1 || pago === 'true'));
   if (esTitularPagado) {
     procesarAltaSocioWhatsApp(nombre, telefono);
@@ -336,12 +316,11 @@ function onEdit(e) {
     procesarBajaSocioWhatsApp(telefono);
   }
   
-  // 2. Control de Renovación de Ciclo (Columna Renovación Ciclo)
   if (col === colRenovacion) {
     var valRenov = String(rowVals[colRenovacion - 1] || '').trim().toLowerCase();
     if (valRenov === 'pagado') {
       var ctrlVal = String(rowVals[colControl - 1] || '');
-      var cicloSiguiente = 2; // O leer de configuración
+      var cicloSiguiente = 2;
       var marcaControl = 'RENOV_CICLO_' + cicloSiguiente + '_OK';
       
       if (ctrlVal.indexOf(marcaControl) === -1) {
