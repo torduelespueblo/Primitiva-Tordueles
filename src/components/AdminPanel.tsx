@@ -511,7 +511,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
   const [newTicketDrawDate, setNewTicketDrawDate] = useState(() => getNextPrimitivaDrawDate());
   const [newTicketPublishMode, setNewTicketPublishMode] = useState<'PROGRAMADO' | 'AHORA'>('PROGRAMADO');
-  const [newTicketPublishTime, setNewTicketPublishTime] = useState('20:35');
+  const [newTicketPublishTime, setNewTicketPublishTime] = useState('21:25');
   const [ticketDrafts, setTicketDrafts] = useState<TicketDraftItem[]>(() => [createEmptyDraft(44)]);
   const [isSavingTicket, setIsSavingTicket] = useState(false);
   const [ticketSaveSuccess, setTicketSaveSuccess] = useState(false);
@@ -2790,15 +2790,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     const game = e.target.value as 'La Primitiva' | 'Euromillones';
                     setSelectedLotteryGame(game);
                     if (game === 'Euromillones') {
-                      setNewTicketPublishTime('20:30');
+                      setNewTicketPublishTime('20:40');
                     } else {
-                      setNewTicketPublishTime('21:15');
+                      setNewTicketPublishTime('21:25');
                     }
                   }}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 min-h-[46px] font-bold text-[#0A2540]"
                 >
-                  <option value="La Primitiva">La Primitiva (L/J/S · Cierre 21:15 h)</option>
-                  <option value="Euromillones">Euromillones (M/V · Cierre 20:30 h)</option>
+                  <option value="La Primitiva">La Primitiva (L/J/S · Cierre 21:15 · Envío 21:25 h)</option>
+                  <option value="Euromillones">Euromillones (M/V · Cierre 20:30 · Envío 20:40 h)</option>
                 </select>
               </div>
               <div>
