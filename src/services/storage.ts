@@ -168,7 +168,6 @@ function runCleanMigrationIfNeeded() {
       ) {
         parsed.googleSheetUrl = DEFAULT_SETTINGS.googleSheetUrl;
       }
-      parsed.sendDailyGeneralSummary = true;
       localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({ ...DEFAULT_SETTINGS, ...parsed }));
     }
 
