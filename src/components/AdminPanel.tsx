@@ -700,9 +700,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [scrutinyReintegro, setScrutinyReintegro] = useState(0);
   const [scrutinyResult, setScrutinyResult] = useState<string | null>(null);
 
-  // Interruptores SÍ/NO
-  const handleToggleDailySummary = (val: boolean) => {
+  const handleToggleDailySummary = async (val: boolean) => {
     onUpdateSettings({ ...settings, sendDailyGeneralSummary: val });
+    const endpoint = getCleanGasUrl();
+    if (!endpoint || !adminPassword) return;
+    try {
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'actualizarModoResumen',
+          password: adminPassword,
+          activo: val,
+        }),
+      });
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const handleToggleInitialRecruitment = async (val: boolean) => {
