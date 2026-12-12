@@ -12,7 +12,7 @@ export interface RuleSection {
 
 export const OFFICIAL_RULES_TITLE = 'Reglamento Oficial de la Peña Primitiva Tordueles';
 
-export function getOfficialRulesSections(cycleLength: number = 10): RuleSection[] {
+export function getOfficialRulesSections(cycleLength: number = 32): RuleSection[] {
   const renewalStart = Math.max(1, cycleLength - 3);
   const renewalEnd = Math.max(1, cycleLength - 1);
   const totalCost = `${(cycleLength * 1.00).toFixed(2).replace('.', ',')} €`;
@@ -52,6 +52,11 @@ export function getOfficialRulesSections(cycleLength: number = 10): RuleSection[
           code: '2.2.',
           heading: 'Combinaciones Aleatorias de Terminal:',
           text: 'Las combinaciones jugadas nunca serán fijas. Se generarán de forma automática y aleatoria mediante el terminal oficial de Loterías y Apuestas del Estado en cada sorteo para garantizar total neutralidad y juego limpio.',
+        },
+        {
+          code: '2.3.',
+          heading: 'Apuestas Simples y Múltiples Conjuntas y Cierre de Admisión:',
+          text: 'Para asegurar que ningún jugador quede fuera una vez cerrado el plazo de inscripción, el presupuesto total de la peña se distribuirá jugando de forma conjunta y participada por todos los socios tantos boletos múltiples como sea posible, complementados con apuestas simples de 1 € hasta exactar el número total de participantes de ese ciclo. De este modo, los boletos simples son, junto a los boletos múltiples, las jugadas que se juegan entre todos los jugadores apuntados de forma solidaria. Una vez cerrado el plazo oficial de inscripción, no se admitirán nuevas incorporaciones hasta el inicio del siguiente ciclo.',
         },
       ],
     },
@@ -93,7 +98,7 @@ export function getOfficialRulesSections(cycleLength: number = 10): RuleSection[
         {
           code: '4.1.',
           heading: 'Pérdida de Derechos por Baja:',
-          text: 'Toda persona que cause baja (voluntaria o por impago) perderá su condición de socio, su número de jugador y su antigüedad acumulada. Si en el futuro desea reingresar, deberá inscribirse de nuevo y situarse al final de la cola de espera.',
+          text: 'Toda persona que cause baja (voluntaria o por impago) perderá su condición de socio, su número de jugador y su antigüedad acumulada. Si en el futuro desea reingresar, deberá inscribirse de nuevo y situirse al final de la cola de espera.',
         },
         {
           code: '4.2.',
@@ -131,4 +136,4 @@ export function getOfficialRulesSections(cycleLength: number = 10): RuleSection[
   ];
 }
 
-export const OFFICIAL_RULES_SECTIONS = getOfficialRulesSections(10);
+export const OFFICIAL_RULES_SECTIONS = getOfficialRulesSections(32);

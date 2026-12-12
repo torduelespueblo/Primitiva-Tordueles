@@ -114,7 +114,7 @@ const DELETED_MOCK_TICKET_IDS = new Set(['t-08', 't-07', 't-06', 't-05']);
 const DEFAULT_SETTINGS: SyndicateSettings = {
   syndicateName: 'Peña Primitiva Tordueles',
   weeklyFee: 1.0,
-  cycleLength: 10,
+  cycleLength: 32,
   currentCycle: 1,
   currentJornada: 1,
   prizeFundBalance: 0,

@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({
                 Peña La Primitiva · Tordueles
               </span>
               <p className="text-base text-slate-300 mt-1">
-                Provincia de Burgos · 1 € Semanal · Bloques de 10 Jornadas
+                Provincia de Burgos · 1 € Semanal · Bloques de 32 Jornadas
               </p>
             </div>
           </div>
