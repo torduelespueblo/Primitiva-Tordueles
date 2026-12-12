@@ -139,7 +139,6 @@ export function generateBlockCombinations(enrolledCount: number): BlockCombinati
   }
 
   const list: BlockCombinationOption[] = Array.from(bestBySum.entries())
-    .sort((a, b) => a[0] - b[0])
     .map(([multipleSum, meta]) => {
       const diff = multipleSum - safeEnrolled;
       const closeThreshold = Math.max(6, Math.ceil(multipleSum * 0.15));
@@ -175,11 +174,15 @@ export function generateBlockCombinations(enrolledCount: number): BlockCombinati
         gapLabel = `Faltan ${missing} ${missing === 1 ? 'jugador' : 'jugadores'}`;
       }
 
+      const multipleResguardos = meta.blocks.length;
+      const simpleResguardos = simpleBetsCount > 0 ? Math.ceil(simpleBetsCount / 8) : 0;
+      const totalTickets = multipleResguardos + simpleResguardos;
+
       return {
         id: meta.blocks.join('-'),
         description,
         blocks: meta.blocks,
-        ticketsCount: meta.ticketsCount,
+        ticketsCount: totalTickets,
         totalPlayers: multipleSum,
         effectivePlayers,
         simpleBetsCount,
@@ -189,6 +192,21 @@ export function generateBlockCombinations(enrolledCount: number): BlockCombinati
         statusLabel,
         gapLabel,
       };
+    })
+    .sort((a, b) => {
+      const statusOrder: Record<CombinationStatus, number> = { READY: 1, CLOSE: 2, WAITING: 3 };
+      if (statusOrder[a.status] !== statusOrder[b.status]) {
+        return statusOrder[a.status] - statusOrder[b.status];
+      }
+      if (a.status === 'READY' && b.status === 'READY') {
+        if (a.simpleBetsCount !== b.simpleBetsCount) {
+          return a.simpleBetsCount - b.simpleBetsCount;
+        }
+        if (a.ticketsCount !== b.ticketsCount) {
+          return a.ticketsCount - b.ticketsCount;
+        }
+      }
+      return a.totalCost - b.totalCost;
     });
 
   return list;
