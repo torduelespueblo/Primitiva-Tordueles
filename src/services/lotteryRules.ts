@@ -140,35 +140,50 @@ export function generateBlockCombinations(enrolledCount: number): BlockCombinati
 
   const list: BlockCombinationOption[] = Array.from(bestBySum.entries())
     .sort((a, b) => a[0] - b[0])
-    .map(([totalPlayers, meta]) => {
-      const diff = totalPlayers - safeEnrolled;
-      const closeThreshold = Math.max(6, Math.ceil(totalPlayers * 0.15));
+    .map(([multipleSum, meta]) => {
+      const diff = multipleSum - safeEnrolled;
+      const closeThreshold = Math.max(6, Math.ceil(multipleSum * 0.15));
 
       let status: CombinationStatus = 'WAITING';
       let statusLabel = '⚪ En espera';
-      let gapLabel = `Faltan ${diff} ${diff === 1 ? 'jugador' : 'jugadores'}`;
+      let gapLabel = `Faltan ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'jugador' : 'jugadores'}`;
+      let description = formatBlocksDescription(meta.blocks);
+      let simpleBetsCount = 0;
+      let effectivePlayers = multipleSum;
 
-      if (diff <= 0) {
+      if (multipleSum <= safeEnrolled) {
+        simpleBetsCount = safeEnrolled - multipleSum;
+        effectivePlayers = safeEnrolled;
         status = 'READY';
         statusLabel = '🟢 Listo para jugar';
-        const extra = Math.abs(diff);
-        gapLabel =
-          extra === 0
-            ? 'Cupo exacto (0 faltan)'
-            : `Cubierto (sobran ${extra} ${extra === 1 ? 'suplente' : 'suplentes'})`;
-      } else if (diff <= closeThreshold) {
-        status = 'CLOSE';
-        statusLabel = '🟡 Muy cerca';
-        gapLabel = `Faltan ${diff} ${diff === 1 ? 'jugador' : 'jugadores'}`;
+        if (simpleBetsCount === 0) {
+          gapLabel = 'Cupo exacto (0 suplentes)';
+          description = formatBlocksDescription(meta.blocks);
+        } else {
+          gapLabel = `Cubierto con ${simpleBetsCount} ${simpleBetsCount === 1 ? 'apuesta simple' : 'apuestas sencillas'} (0 fuera)`;
+          description = `${formatBlocksDescription(meta.blocks)} + ${simpleBetsCount} sencillas`;
+        }
+      } else {
+        const missing = multipleSum - safeEnrolled;
+        if (missing <= closeThreshold) {
+          status = 'CLOSE';
+          statusLabel = '🟡 Muy cerca';
+        } else {
+          status = 'WAITING';
+          statusLabel = '⚪ En espera';
+        }
+        gapLabel = `Faltan ${missing} ${missing === 1 ? 'jugador' : 'jugadores'}`;
       }
 
       return {
         id: meta.blocks.join('-'),
-        description: formatBlocksDescription(meta.blocks),
+        description,
         blocks: meta.blocks,
         ticketsCount: meta.ticketsCount,
-        totalPlayers,
-        totalCost: totalPlayers,
+        totalPlayers: multipleSum,
+        effectivePlayers,
+        simpleBetsCount,
+        totalCost: safeEnrolled >= multipleSum ? safeEnrolled : multipleSum,
         diffFromEnrolled: diff,
         status,
         statusLabel,
