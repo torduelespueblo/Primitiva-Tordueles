@@ -46,7 +46,7 @@ export function getOfficialRulesSections(cycleLength: number = 32): RuleSection[
         {
           code: '2.1.',
           heading: 'Ajuste al Presupuesto, Combinaciones Múltiples y Escalado de Jugadores:',
-          text: 'El importe y la estructura de las apuestas oficiales se adaptarán al número exacto de jugadores que participen en cada ciclo. Dado que cada jugador aporta 1,00 € por sorteo, la peña podrá jugar un único resguardo múltiple o combinar varios resguardos múltiples oficiales en un mismo sorteo (por ejemplo, duplicando o triplicando bloques, o combinando distintas modalidades) con el objetivo de absorber al mayor número posible de inscritos y reducir al mínimo la lista de suplentes. En cualquier caso, la suma total de apuestas selladas en el conjunto de los resguardos deberá coincidir exactamente con el número de titulares al corriente de pago (1,00 € por apuesta), sin admitirse cifras intermedias.',
+          text: 'El importe y la estructura de las apuestas oficiales se adaptarán al número exacto de jugadores que participen en cada ciclo. Dado que cada jugador aporta 1,00 € por sorteo, la peña podrá jugar un único resguardo múltiple o combinar varios resguardos múltiples oficiales en un mismo sorteo (por ejemplo, duplicando o triplicando bloques, o combinando distintas modalidades) con el objetivo de absorber al mayor número posible de inscritos y reducir al mínimo la lista de suplentes. En cualquier caso, la suma total de apuestas selladas en el conjunto de los resguardos deberá coincidir exactamente con el número de titulares al corriente de pago (1,00 € por apuesta), sin admitirse cifras intermedias. Todos los boletos jugados, tanto múltiples como sencillos, pertenecen y se juegan de forma estrictamente conjunta para todos los miembros de la peña.',
         },
         {
           code: '2.2.',
@@ -55,8 +55,8 @@ export function getOfficialRulesSections(cycleLength: number = 32): RuleSection[
         },
         {
           code: '2.3.',
-          heading: 'Apuestas Simples y Múltiples Conjuntas y Cierre de Admisión:',
-          text: 'Para asegurar que ningún jugador quede fuera una vez cerrado el plazo de inscripción, el presupuesto total de la peña se distribuirá jugando de forma conjunta y participada por todos los socios tantos boletos múltiples como sea posible, complementados con apuestas simples de 1 € hasta exactar el número total de participantes de ese ciclo. De este modo, los boletos simples son, junto a los boletos múltiples, las jugadas que se juegan entre todos los jugadores apuntados de forma solidaria. Una vez cerrado el plazo oficial de inscripción, no se admitirán nuevas incorporaciones hasta el inicio del siguiente ciclo.',
+          heading: 'Apuestas Simples para Suplentes Excedentes y Cierre de Admisión:',
+          text: 'Para evitar que ningún jugador se quede fuera como suplente una vez cerrado el plazo de inscripción, la peña jugará tantos boletos múltiples como sea posible según el presupuesto global. Aquellos socios que excedan los bloques múltiples por no alcanzar el mínimo para una nueva combinación múltiple jugarán automáticamente apuestas simples de 1 € como jugadores suplentes para ese ciclo. Todos los boletos (tanto múltiples como sencillos) son jugados conjuntamente entre todos los participantes de la peña, compartiendo íntegramente los premios. Una vez cerrado el plazo oficial de inscripción, no se admitirán nuevas incorporaciones hasta el inicio del siguiente ciclo.',
         },
       ],
     },
@@ -98,7 +98,7 @@ export function getOfficialRulesSections(cycleLength: number = 32): RuleSection[
         {
           code: '4.1.',
           heading: 'Pérdida de Derechos por Baja:',
-          text: 'Toda persona que cause baja (voluntaria o por impago) perderá su condición de socio, su número de jugador y su antigüedad acumulada. Si en el futuro desea reingresar, deberá inscribirse de nuevo y situirse al final de la cola de espera.',
+          text: 'Toda persona que cause baja (voluntaria o por impago) perderá su condición de socio, su número de jugador y su antigüedad acumulada. Si en el futuro desea reingresar, deberá inscribirse de nuevo y situarse al final de la cola de espera.',
         },
         {
           code: '4.2.',
