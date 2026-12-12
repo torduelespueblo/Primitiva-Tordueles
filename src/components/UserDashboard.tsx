@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { solicitarPermisoYRegistrarToken } from '../services/pushNotifications';
 import { storageService } from '../services/storage';
+import { calculateCycleMilestones } from '../services/lotteryRules';
 
 interface UserDashboardProps {
   settings: SyndicateSettings;
@@ -129,13 +130,19 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
         typeof t.hitsCount === 'number')
   );
 
-  const cycleLen = settings.cycleLength || 10;
-  const renewalStart = Math.max(1, cycleLen - 3);
+  const cycleLen = settings.cycleLength || 32;
+  const renewalStart = Math.max(1, cycleLen - 5);
   const renewalEnd = Math.max(renewalStart, cycleLen - 1);
   const closingJor = cycleLen;
 
   const isRenewalWindow = settings.currentJornada >= renewalStart && settings.currentJornada <= renewalEnd;
-  const isFinalDeadline = settings.currentJornada === renewalEnd;
+  const isFinalDeadline = settings.currentJornada >= cycleLen - 1;
+
+  const cycleMilestones = calculateCycleMilestones(
+    settings.startDate || '2027-01-14',
+    cycleLen,
+    settings.currentJornada
+  );
 
   const whatsappNotificationText = encodeURIComponent(
     `COMUNICACIÓN DE PAGO - PEÑA PRIMITIVA TORDUELES\n\nHola Administrador, confirmo que he realizado el pago de la cuota de ${cycleLen} € para la renovación del próximo Ciclo de ${cycleLen} jornadas.\n\nFecha: ${new Date().toLocaleDateString('es-ES')}`
@@ -428,6 +435,38 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               Renovación (J{renewalStart} – J{renewalEnd})
             </span>
             <span>Cierre (J{closingJor})</span>
+          </div>
+
+          {/* Desglose cronológico de hitos del ciclo (Intervalos de 14 días / 2 semanas) */}
+          <div className="mt-4 pt-4 border-t border-slate-100 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A2540]">
+              Hitos y Fechas Clave del Ciclo (Intervalos de 14 Días)
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {cycleMilestones.map((m, idx) => (
+                <div
+                  key={idx}
+                  className={`p-3 rounded-2xl border text-xs sm:text-sm transition ${
+                    m.isCurrent
+                      ? 'bg-amber-50/80 border-[#FF6B00] shadow-xs ring-1 ring-[#FF6B00]/30'
+                      : 'bg-[#F4F6F9] border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-extrabold text-[#0A2540]">{m.title}</span>
+                    <span className={`font-mono font-bold px-2 py-0.5 rounded-lg text-xs ${m.isCurrent ? 'bg-[#FF6B00] text-white' : 'bg-slate-200 text-slate-700'}`}>
+                      {m.dateRangeLabel}
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold text-[#FF6B00] mb-1">
+                    {m.jornadasLabel}
+                  </div>
+                  <p className="text-slate-600 text-xs leading-relaxed">
+                    {m.explanation}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -245,8 +245,13 @@ export const googleSheetsService = {
 
     // 4. Pestaña 'Configuracion'
     const configuracionRows: (string | number)[][] = [
-      ['ModoResumen', 'NotificarTodos'],
-      [data.settings.sendDailyGeneralSummary ? 'SÍ' : 'NO', 'NO'],
+      ['ModoResumen', 'NotificarTodos', 'ModoCaptacionInicial', 'FechaInicioCiclo'],
+      [
+        data.settings.sendDailyGeneralSummary ? 'SÍ' : 'NO',
+        'NO',
+        data.settings.initialRecruitmentMode ? 'SÍ' : 'NO',
+        data.settings.startDate || '2027-01-14',
+      ],
     ];
 
     const batchUrl = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values:batchUpdate`;
@@ -256,7 +261,7 @@ export const googleSheetsService = {
         { range: 'Usuarios!A1:K150', values: usuariosRows },
         { range: 'Sorteos!A1:J100', values: sorteosRows },
         { range: 'Tesorería!A1:D2', values: tesoreriaRows },
-        { range: 'Configuracion!A1:B2', values: configuracionRows },
+        { range: 'Configuracion!A1:D2', values: configuracionRows },
       ],
     };
 
@@ -289,7 +294,7 @@ export const googleSheetsService = {
     const ranges = [
       encodeURIComponent('Usuarios!A2:K100'),
       encodeURIComponent('Tesorería!C2:D2'),
-      encodeURIComponent('Configuracion!A2:B2'),
+      encodeURIComponent('Configuracion!A2:D2'),
     ].join('&ranges=');
 
     const url = `https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values:batchGet?ranges=${ranges}`;
@@ -316,6 +321,12 @@ export const googleSheetsService = {
     if (configRows.length > 0 && configRows[0].length >= 1) {
       const modoResumen = (configRows[0][0] || '').toString().trim().toUpperCase();
       settingsPartial.sendDailyGeneralSummary = modoResumen === 'SÍ' || modoResumen === 'SI';
+      if (configRows[0].length >= 4 && configRows[0][3]) {
+        const dStr = String(configRows[0][3]).trim();
+        if (dStr) {
+          settingsPartial.startDate = dStr;
+        }
+      }
     }
 
     // 2. Tesorería

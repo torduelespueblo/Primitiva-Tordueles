@@ -2147,16 +2147,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label className="font-bold text-[#0A2540] block mb-1.5">Jornadas por Ciclo:</label>
+                <label className="font-bold text-[#0A2540] block mb-1.5">Jornadas por Ciclo (N):</label>
                 <input
                   type="number"
                   min={1}
                   max={52}
-                  value={settings.cycleLength || 10}
+                  value={settings.cycleLength || 32}
                   onChange={e => {
-                    const len = parseInt(e.target.value, 10) || 10;
+                    const len = parseInt(e.target.value, 10) || 32;
                     onUpdateSettings({ ...settings, cycleLength: len });
                   }}
                   className="w-full rounded-xl border border-slate-300 px-3.5 min-h-[46px] font-mono font-bold text-[#0A2540]"
@@ -2180,11 +2180,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 <input
                   type="number"
                   min={1}
-                  max={settings.cycleLength || 10}
+                  max={settings.cycleLength || 32}
                   value={settings.currentJornada}
                   onChange={e => {
                     const jor = parseInt(e.target.value, 10) || 1;
                     onUpdateSettings({ ...settings, currentJornada: jor });
+                  }}
+                  className="w-full rounded-xl border border-slate-300 px-3.5 min-h-[46px] font-mono font-bold text-[#0A2540]"
+                />
+              </div>
+              <div>
+                <label className="font-bold text-[#0A2540] block mb-1.5">Fecha Inicio Ciclo (J1):</label>
+                <input
+                  type="date"
+                  value={settings.startDate || '2027-01-14'}
+                  onChange={e => {
+                    onUpdateSettings({ ...settings, startDate: e.target.value });
                   }}
                   className="w-full rounded-xl border border-slate-300 px-3.5 min-h-[46px] font-mono font-bold text-[#0A2540]"
                 />

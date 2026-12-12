@@ -416,3 +416,90 @@ export function calculateMultiTicketScrutiny(
     netPerPlayer,
   };
 }
+
+export interface CycleMilestone {
+  title: string;
+  jornadasLabel: string;
+  dateRangeLabel: string;
+  explanation: string;
+  isCurrent?: boolean;
+}
+
+export function calculateCycleMilestones(
+  startDateStr: string,
+  cycleLength: number,
+  currentJornada: number
+): CycleMilestone[] {
+  const baseDate = startDateStr ? new Date(startDateStr + 'T00:00:00') : new Date('2027-01-14T00:00:00');
+  if (isNaN(baseDate.getTime())) {
+    baseDate.setTime(new Date('2027-01-14T00:00:00').getTime());
+  }
+
+  const addWeeks = (date: Date, weeks: number): Date => {
+    const d = new Date(date);
+    d.setDate(d.getDate() + weeks * 7);
+    return d;
+  };
+
+  const formatDate = (d: Date): string => {
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}/${month}/${year}`;
+  };
+
+  const N = Math.max(1, cycleLength);
+  const j1Date = baseDate;
+  const jTr1Start = addWeeks(baseDate, N - 6);
+  const jTr1End = addWeeks(baseDate, N - 4);
+  const jTr2Start = jTr1End;
+  const jTr2End = addWeeks(baseDate, N - 2);
+  const jCloseStart = jTr2End;
+  const jCloseEnd = addWeeks(baseDate, N - 1);
+  const jNextStart = addWeeks(baseDate, N);
+
+  const tr1StartNum = Math.max(1, N - 5);
+  const tr1EndNum = Math.max(1, N - 3);
+  const tr2StartNum = Math.max(1, N - 3);
+  const tr2EndNum = Math.max(1, N - 1);
+  const closeStartNum = Math.max(1, N - 1);
+  const closeEndNum = N;
+
+  return [
+    {
+      title: 'Inicio del Ciclo',
+      jornadasLabel: `Jornada 1`,
+      dateRangeLabel: formatDate(j1Date),
+      explanation: 'Primer sorteo oficial del ciclo vigente y arranque de las apuestas del bloque.',
+      isCurrent: currentJornada === 1,
+    },
+    {
+      title: 'Tramo 1 — Renovación de Titulares',
+      jornadasLabel: `Jornadas ${tr1StartNum} a ${tr1EndNum}`,
+      dateRangeLabel: `${formatDate(jTr1Start)} al ${formatDate(jTr1End)}`,
+      explanation: 'Plazo exclusivo de 2 semanas (14 días) para que los socios titulares actuales abonen su cuota y aseguren su plaza para el siguiente ciclo.',
+      isCurrent: currentJornada >= tr1StartNum && currentJornada <= tr1EndNum,
+    },
+    {
+      title: 'Tramo 2 — Bajas y Aviso a Suplentes',
+      jornadasLabel: `Jornadas ${tr2StartNum} a ${tr2EndNum}`,
+      dateRangeLabel: `${formatDate(jTr2Start)} al ${formatDate(jTr2End)}`,
+      explanation: 'Tramitación de bajas de quienes no hayan renovado y plazo de 2 semanas (14 días) para avisar por orden a los suplentes y gestionar nuevas incorporaciones.',
+      isCurrent: currentJornada >= tr2StartNum && currentJornada <= tr2EndNum,
+    },
+    {
+      title: 'Cierre y Último Sorteo',
+      jornadasLabel: `Jornadas ${closeStartNum} a ${closeEndNum}`,
+      dateRangeLabel: `${formatDate(jCloseStart)} al ${formatDate(jCloseEnd)}`,
+      explanation: 'Lista definitiva cerrada una semana antes para preparar las apuestas del nuevo bloque y celebración del último sorteo del ciclo vigente.',
+      isCurrent: currentJornada >= closeStartNum && currentJornada <= closeEndNum,
+    },
+    {
+      title: 'Arranque Siguiente Ciclo',
+      jornadasLabel: `Ciclo Siguiente (J1)`,
+      dateRangeLabel: formatDate(jNextStart),
+      explanation: 'Comienzo del nuevo ciclo con el grupo actualizado y las nuevas combinaciones en juego.',
+      isCurrent: false,
+    },
+  ];
+}

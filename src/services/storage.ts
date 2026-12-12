@@ -117,6 +117,7 @@ const DEFAULT_SETTINGS: SyndicateSettings = {
   cycleLength: 32,
   currentCycle: 1,
   currentJornada: 1,
+  startDate: '2027-01-14',
   prizeFundBalance: 0,
   weeklyPrizeGain: 0,
   initialRecruitmentMode: false,

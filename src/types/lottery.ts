@@ -124,6 +124,7 @@ export interface SyndicateSettings {
   cycleLength: number; // 10 jornadas
   currentCycle: number;
   currentJornada: number;
+  startDate?: string; // Fecha de inicio de la Jornada 1 del ciclo actual (YYYY-MM-DD)
   prizeFundBalance: number; // Bolsa acumulada de premios menores (Bote General)
   weeklyPrizeGain?: number; // Última ganancia semanal editable que se suma al bote general
   initialRecruitmentMode?: boolean; // Modo Captación Inicial (oculta orden y listado nominal)
