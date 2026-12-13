@@ -429,14 +429,6 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between text-sm text-slate-600 font-medium pt-0.5">
-            <span>Inicio (J1)</span>
-            <span className={isRenewalWindow ? 'font-extrabold text-[#FF6B00]' : ''}>
-              Renovación (J{renewalStart} – J{renewalEnd})
-            </span>
-            <span>Cierre (J{closingJor})</span>
-          </div>
-
           {/* Desglose cronológico de hitos del ciclo (Intervalos de 14 días / 2 semanas) */}
           <div className="mt-4 pt-4 border-t border-slate-100 space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A2540]">
