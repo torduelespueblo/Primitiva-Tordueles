@@ -806,8 +806,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setTimeout(() => setBulletinSendStatus(null), 6000);
   };
 
-  const handleToggle2035 = (val: boolean) => {
+  const handleToggle2035 = async (val: boolean) => {
     onUpdateSettings({ ...settings, sendDrawDayTicketAt2035: val });
+    const endpoint = getCleanGasUrl();
+    if (!endpoint) return;
+    try {
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'actualizarNotificarTodos',
+          password: adminPassword || 'admin123',
+          activo: val,
+        }),
+      });
+    } catch (e) {
+      console.error(e);
+    }
   };
 
   const handleTestWhatsApp = async () => {

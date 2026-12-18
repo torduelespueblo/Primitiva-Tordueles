@@ -761,6 +761,10 @@ export default function App() {
                   data.modoCaptacionInicial !== undefined
                     ? Boolean(data.modoCaptacionInicial)
                     : prev.initialRecruitmentMode,
+                sendDrawDayTicketAt2035:
+                  data.notificarTodos !== undefined
+                    ? Boolean(data.notificarTodos)
+                    : prev.sendDrawDayTicketAt2035,
               };
               storageService.saveSettings(updatedSettings);
               return updatedSettings;

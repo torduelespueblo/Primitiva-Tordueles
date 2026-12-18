@@ -117,6 +117,7 @@ function doGet(e) {
           bolsaPremios: bolsa,
           gananciaSemanal: gananciaSemanal,
           boletinDiarioActivo: sheetConfig ? (String(sheetConfig.getRange('A2').getValue()).trim().toUpperCase() === 'SÍ') : true,
+          notificarTodos: sheetConfig ? (String(sheetConfig.getRange('B2').getValue()).trim().toUpperCase() === 'SÍ') : true,
           modoCaptacionInicial: modoCaptacionInicial,
           conteoTitulares: conteo.titulares,
           conteoSuplentes: conteo.suplentes,
@@ -275,6 +276,12 @@ function doPost(e) {
     if (action === 'actualizarModoResumen') {
       var resResumen = actualizarModoResumenAdmin(contents.activo, contents.password);
       return ContentService.createTextOutput(JSON.stringify(resResumen))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (action === 'actualizarNotificarTodos') {
+      var resNotifAll = actualizarNotificarTodosAdmin(contents.activo, contents.password);
+      return ContentService.createTextOutput(JSON.stringify(resNotifAll))
         .setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -722,6 +729,37 @@ function actualizarModoCaptacionAdmin(activo, password) {
     };
   } catch (err) {
     return { success: false, message: 'Error actualizando Modo Captación Inicial: ' + err.message };
+  }
+}
+
+function actualizarNotificarTodosAdmin(activo, password) {
+  if (!validarPasswordAdmin(password)) {
+    return { success: false, message: 'Acceso no autorizado.' };
+  }
+  try {
+    var ss = obtenerSpreadsheetPeña();
+    var sheetConfig = typeof asegurarColumnasConfiguracion === 'function'
+      ? asegurarColumnasConfiguracion(ss)
+      : ss.getSheetByName('Configuracion');
+    if (!sheetConfig) {
+      sheetConfig = ss.insertSheet('Configuracion');
+      sheetConfig.getRange(1, 1, 1, 3).setValues([['ModoResumen', 'NotificarTodos', 'ModoCaptacionInicial']]);
+      sheetConfig.getRange('A2').setValue('SÍ');
+      sheetConfig.getRange('B2').setValue('SÍ');
+    }
+    var flag = Boolean(activo) ? 'SÍ' : 'NO';
+    sheetConfig.getRange('B2').setValue(flag);
+    SpreadsheetApp.flush();
+    return {
+      success: true,
+      sendDrawDayTicketAt2035: Boolean(activo),
+      valorCelda: flag,
+      message: Boolean(activo)
+        ? 'Notificación de resguardo a las 20:35 activada en Google Sheets.'
+        : 'Notificación de resguardo a las 20:35 desactivada en Google Sheets.'
+    };
+  } catch (err) {
+    return { success: false, message: 'Error actualizando NotificarTodos: ' + err.message };
   }
 }
 

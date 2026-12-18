@@ -248,7 +248,7 @@ export const googleSheetsService = {
       ['ModoResumen', 'NotificarTodos', 'ModoCaptacionInicial', 'FechaInicioCiclo'],
       [
         data.settings.sendDailyGeneralSummary ? 'SÍ' : 'NO',
-        'NO',
+        data.settings.sendDrawDayTicketAt2035 ? 'SÍ' : 'NO',
         data.settings.initialRecruitmentMode ? 'SÍ' : 'NO',
         data.settings.startDate || '2027-01-14',
       ],
@@ -321,6 +321,10 @@ export const googleSheetsService = {
     if (configRows.length > 0 && configRows[0].length >= 1) {
       const modoResumen = (configRows[0][0] || '').toString().trim().toUpperCase();
       settingsPartial.sendDailyGeneralSummary = modoResumen === 'SÍ' || modoResumen === 'SI';
+      if (configRows[0].length >= 2 && configRows[0][1]) {
+        const notifAll = (configRows[0][1] || '').toString().trim().toUpperCase();
+        settingsPartial.sendDrawDayTicketAt2035 = notifAll === 'SÍ' || notifAll === 'SI';
+      }
       if (configRows[0].length >= 4 && configRows[0][3]) {
         const dStr = String(configRows[0][3]).trim();
         if (dStr) {
