@@ -54,9 +54,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     pushNotificationService.getPermission()
   );
 
-  // Modal de notificación de pago (Bizum / Transferencia)
+  // Modal de notificación de pago (Transferencia)
   const [showPayModal, setShowPayModal] = useState(false);
-  const [selectedPayMethod, setSelectedPayMethod] = useState<'Bizum' | 'Transferencia'>('Bizum');
+  const [selectedPayMethod] = useState<'Transferencia'>('Transferencia');
   const [isSubmittingPay, setIsSubmittingPay] = useState(false);
   const [payModalError, setPayModalError] = useState<string | null>(null);
 
@@ -224,45 +224,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </p>
                 )}
 
-                <div>
-                  <label className="block text-sm font-extrabold text-[#0A2540] mb-2">
-                    Selecciona el método de pago utilizado:
-                  </label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPayMethod('Bizum')}
-                      className={`flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border-2 text-sm font-extrabold transition cursor-pointer ${
-                        selectedPayMethod === 'Bizum'
-                          ? 'border-[#FF6B00] bg-orange-50 text-[#0A2540] shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                      }`}
-                    >
-                      <Smartphone
-                        className={`w-6 h-6 ${
-                          selectedPayMethod === 'Bizum' ? 'text-[#FF6B00]' : 'text-slate-400'
-                        }`}
-                      />
-                      <span>Bizum</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPayMethod('Transferencia')}
-                      className={`flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-2xl border-2 text-sm font-extrabold transition cursor-pointer ${
-                        selectedPayMethod === 'Transferencia'
-                          ? 'border-[#FF6B00] bg-orange-50 text-[#0A2540] shadow-xs'
-                          : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
-                      }`}
-                    >
-                      <Building2
-                        className={`w-6 h-6 ${
-                          selectedPayMethod === 'Transferencia' ? 'text-[#FF6B00]' : 'text-slate-400'
-                        }`}
-                      />
-                      <span>Transferencia</span>
-                    </button>
+                <div className="rounded-2xl bg-orange-50 border-2 border-[#FF6B00]/40 p-4 space-y-2 text-sm text-[#0A2540]">
+                  <div className="flex items-center gap-2 font-black">
+                    <Building2 className="w-5 h-5 text-[#FF6B00]" />
+                    <span>Método de Pago: Transferencia Bancaria</span>
                   </div>
+                  <p className="text-slate-700 text-xs leading-relaxed">
+                    Al pulsar «Notificar Pago Realizado», se enviará el aviso al Administrador de que has realizado la transferencia correspondiente a la cuota del ciclo.
+                  </p>
                 </div>
 
                 <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-sm text-amber-950 font-semibold leading-snug">

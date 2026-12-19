@@ -14,10 +14,10 @@ export interface Player {
   timestampMs?: number; // Marca temporal numérica para ordenación estricta
   registrationTimestamp: string; // Timestamp inalterable de inscripción
   status: PlayerStatus;
-  currentCyclePaid: boolean; // Si ha pagado el ciclo actual de 10 jornadas
+  currentCyclePaid: boolean; // Si ha pagado el ciclo actual
   paidUntilCycle: number; // Ciclo hasta el cual tiene cubierto el pago
   renewalStatus: 'RENOVADO' | 'NOTIFICADO' | 'PENDIENTE' | 'URGENTE_EXPIRA' | 'EXCLUIDO';
-  paymentStatusLabel?: string; // 'Pagado' | 'Pendiente' | 'Notificado (Bizum)' | 'Notificado (Transferencia)'
+  paymentStatusLabel?: string; // 'Pagado' | 'Pendiente' | 'Notificado (Transferencia)'
   paymentNotifiedAt?: string; // Fecha/hora en que el socio notificó el pago
   notes?: string;
 }
@@ -121,7 +121,7 @@ export interface TicketDraw {
 export interface SyndicateSettings {
   syndicateName: string;
   weeklyFee: number; // 1€ por jornada
-  cycleLength: number; // 10 jornadas
+  cycleLength: number; // duración del ciclo en jornadas
   currentCycle: number;
   currentJornada: number;
   startDate?: string; // Fecha de inicio de la Jornada 1 del ciclo actual (YYYY-MM-DD)

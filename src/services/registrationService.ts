@@ -294,20 +294,20 @@ export function getPublicRegistrationShareUrl(): string {
 export interface PaymentNotificationResponse {
   success: boolean;
   estadoPago?: string;
-  metodo?: 'Bizum' | 'Transferencia';
+  metodo?: 'Transferencia';
   fechaAvisoPago?: string;
   syncedToSheet: boolean;
   message?: string;
 }
 
 /**
- * Envía el aviso de pago de renovación (Bizum o Transferencia) de un socio a Google Apps Script.
+ * Envía el aviso de pago de renovación (Transferencia) de un socio a Google Apps Script.
  */
 export async function notifyMemberPaymentToSheet(
   appsScriptUrl: string | undefined,
   payload: {
     identificador: string;
-    metodo: 'Bizum' | 'Transferencia';
+    metodo: 'Transferencia';
   }
 ): Promise<PaymentNotificationResponse> {
   const estadoLocal = `Notificado (${payload.metodo})`;

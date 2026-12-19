@@ -527,7 +527,7 @@ export const UserDashboard: React.FC<UserDashboardProps> = ({
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-5 min-h-[52px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm transition text-center shrink-0"
-              title="Avisar al administrador tras realizar el ingreso o Bizum"
+              title="Avisar al administrador tras realizar la transferencia"
             >
               <MessageCircle className="w-5 h-5 text-white shrink-0" />
               <span>Comunicar pago por WhatsApp</span>

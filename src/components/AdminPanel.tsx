@@ -1578,7 +1578,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   Avisos de Pago Pendientes de Verificar ({pendingPaymentNotices.length})
                 </h2>
                 <p className="text-sm text-amber-950/90">
-                  Socios que han pulsado «Ya he realizado el pago ({settings.cycleLength || 10} €)» mediante Bizum o Transferencia.
+                  Socios que han pulsado «Ya he realizado el pago ({settings.cycleLength} €)» mediante Transferencia.
                 </p>
               </div>
             </div>
@@ -2149,7 +2149,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   Gestión de Ciclos y Jornadas
                 </h2>
                 <p className="text-base text-slate-600 mt-1">
-                  Configura la duración de cada ciclo (por defecto 10 jornadas), el ciclo actual y la jornada activa, o resetea los contadores para pruebas.
+                  Configura la duración de cada ciclo (por defecto 32 jornadas), el ciclo actual y la jornada activa, o resetea los contadores para pruebas.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0 tabular-nums">
